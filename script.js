@@ -1,59 +1,56 @@
 // Select elements
-const timeDisplay = document.getElementById('time-display');
-const startBtn = document.getElementById('startBtn');
-const stopBtn = document.getElementById('stopBtn');
-const resetBtn = document.getElementById('resetBtn');
+const display = document.getElementById('display');
+const toggleBtn = document.getElementById('toggleBtn');
+const clearBtn = document.getElementById('clearBtn');
 
-let hours = 0;
-let minutes = 0;
-let seconds = 0;
+let hours = 0, minutes = 0, seconds = 0;
 let timer = null;
 let isRunning = false;
 
-// Function to update the display
+// Update the display format
 function updateDisplay() {
   let h = hours < 10 ? "0" + hours : hours;
   let m = minutes < 10 ? "0" + minutes : minutes;
   let s = seconds < 10 ? "0" + seconds : seconds;
-  timeDisplay.textContent = `${h}:${m}:${s}`;
+  display.textContent = `${h}:${m}:${s}`;
 }
 
-// Start function
+// Start counting
 function startTimer() {
+  timer = setInterval(() => {
+    seconds++;
+    if (seconds === 60) {
+      seconds = 0;
+      minutes++;
+    }
+    if (minutes === 60) {
+      minutes = 0;
+      hours++;
+    }
+    updateDisplay();
+  }, 1000);
+}
+
+// Toggle between Start and Stop
+toggleBtn.addEventListener('click', function() {
   if (!isRunning) {
+    startTimer();
     isRunning = true;
-    timer = setInterval(() => {
-      seconds++;
-      if (seconds === 60) {
-        seconds = 0;
-        minutes++;
-      }
-      if (minutes === 60) {
-        minutes = 0;
-        hours++;
-      }
-      updateDisplay();
-    }, 1000);
+    toggleBtn.textContent = "stop";
+  } else {
+    clearInterval(timer);
+    isRunning = false;
+    toggleBtn.textContent = "start";
   }
-}
+});
 
-// Stop function
-function stopTimer() {
-  clearInterval(timer);
-  isRunning = false;
-}
-
-// Reset function
-function resetTimer() {
+// Clear and reset the timer
+clearBtn.addEventListener('click', function() {
   clearInterval(timer);
   isRunning = false;
   hours = 0;
   minutes = 0;
   seconds = 0;
   updateDisplay();
-}
-
-// Event listeners
-startBtn.addEventListener('click', startTimer);
-stopBtn.addEventListener('click', stopTimer);
-resetBtn.addEventListener('click', resetTimer);
+  toggleBtn.textContent = "start";
+});
