@@ -1,0 +1,81 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page layout */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #a12121; /* similar to image, not exact */
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Stopwatch container */
+.stopwatch {
+  text-align: center;
+  color: white;
+}
+
+/* Title (CLEAR text) */
+.title {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  letter-spacing: 3px;
+}
+
+/* Time display */
+#time-display {
+  font-size: 4rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  letter-spacing: 3px;
+}
+
+/* Buttons container */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Button styles */
+button {
+  background-color: #f8d348;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #c2a636;
+  transition: all 0.3s ease;
+}
+
+/* Hover & press effects */
+button:hover {
+  background-color: #ffe76a;
+}
+
+button:active {
+  box-shadow: 0 3px 0 #c2a636;
+  transform: translateY(3px);
+}
+
+/* Responsive design */
+@media (max-width: 500px) {
+  #time-display {
+    font-size: 2.5rem;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
